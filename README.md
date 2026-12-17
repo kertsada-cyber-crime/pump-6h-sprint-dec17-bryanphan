@@ -8,8 +8,8 @@ Paper-trading bot for the Pump.fun 6H Paper Sprint (Dec 17) on make.fun — harn
 
 ## Strategy: DipTrail + Rider
 
-- **Entry (dip-rebound):** buy when a coin's price is down ≥ 10% over the last 10 slots (price ≈ virtual quote / virtual token reserves) **and** at least 5 distinct buyers with positive net flow returned in the last 5 slots. Coin age ≥ 20 slots, real reserves ≥ 5 SOL, size 0.015 SOL per buy.
-- **Exit:** stop-loss at 97% of cost, trailing stop at 96% of peak proceeds, max hold 120 slots.
+- **Entry (dip-rebound):** buy when a coin's price is down ≥ 12% over the last 10 slots (price ≈ virtual quote / virtual token reserves) **and** at least 5 distinct buyers with positive net flow returned in the last 5 slots. Coin age ≥ 20 slots, real reserves ≥ 5 SOL, size 0.08 SOL per buy.
+- **Exit:** stop-loss at 97% of cost, trailing stop at 94% of peak proceeds, max hold 120 slots.
 - **Rider:** when real reserves ≥ 25 SOL and the position is in profit, the trail widens to 75% of peak and max hold extends to 5,000 slots — let winners run toward graduation.
 - **Probe guardrail:** if round trips lag after 60,000 slots since the first batch, buy one 0.02 SOL ticket on the largest-real-reserve coin never bought before, then sell it on the next batch, so the 20-distinct-coins bar is met without end-of-run spam.
 

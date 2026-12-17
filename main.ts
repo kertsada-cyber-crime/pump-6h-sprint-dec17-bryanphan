@@ -13,11 +13,11 @@
 // lamports per order. Guardrail: minimal 20 round trip koin berbeda
 // (ukuran >= 0,01 SOL), max drawdown <= 50%, PnL > 0 syarat hadiah.
 //
-// Entry (dip-rebound): harga sekarang <= 90% harga 10 slot lalu
+// Entry (dip-rebound): harga sekarang <= 88% harga 10 slot lalu
 // (harga ~ virtual_quote_reserves / virtual_token_reserves) DAN ada
 // >= 5 pembeli berbeda dengan net flow positif dalam 5 slot terakhir,
-// umur koin >= 20 slot, cadangan riil >= 5 SOL, ukuran 0,015 SOL.
-// Exit: stop bila proceeds <= 97% biaya, trailing bila proceeds <= 96%
+// umur koin >= 20 slot, cadangan riil >= 5 SOL, ukuran 0,08 SOL.
+// Exit: stop bila proceeds <= 97% biaya, trailing bila proceeds <= 94%
 // puncak proceeds, tahan maks 120 slot. Rider: bila cadangan riil
 // >= 25 SOL dan posisi untung, trail lebar 75% dan tahan 5.000 slot.
 // Probe guardrail: bila round trip tertinggal setelah 60.000 slot sejak
@@ -32,18 +32,18 @@ const LAMPORTS_PER_SOL = 1_000_000_000n;
 
 // Entry dip-rebound.
 const DUMP_WIN = 10; // slot — jendela melihat ke belakang untuk mengukur dip
-const DUMP_PCT = 10; // persen — beli bila harga turun >= 10% dalam jendela
+const DUMP_PCT = 12; // persen — beli bila harga turun >= 12% dalam jendela
 const RET_WIN = 5; // slot — jendela pembeli kembali
 const BUYERS_MIN = 5; // pembeli berbeda minimum dalam jendela kembali
 const AGE_MIN = 20; // slot — umur minimum koin sejak CreateEvent
 const RQ_MIN = 5n * LAMPORTS_PER_SOL; // cadangan riil minimum
-const SIZE = 15_000_000n; // 0,015 SOL per beli
+const SIZE = 80_000_000n; // 0,08 SOL per beli
 const MIN_SIZE = 10_000_000n; // 0,01 SOL — ambang hitung round trip
 const SLIP_BPS = 1500;
 
 // Exit.
 const STOP_NUM = 97; // jual bila proceeds <= 97% biaya
-const TRAIL_NUM = 96; // jual bila proceeds <= 96% puncak proceeds
+const TRAIL_NUM = 94; // jual bila proceeds <= 94% puncak proceeds
 const HOLD = 120; // slot — tahan maksimum posisi biasa
 
 // Rider: pemenang besar dibiarkan lari.
